@@ -1,0 +1,13 @@
+{
+  "name": "kendo-php/wrappers",
+  "description": "PHP wrappers for Kendo UI components (2025.4.1321)",
+  "type": "library",
+  "require": {
+    "php": ">=8.2"
+  },
+  "autoload": {
+    "psr-4": {
+      "KendoPhp\\": "src/"
+    }
+  }
+}
