@@ -6,6 +6,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use KendoPhp\Components\KendoDropDownList;
 use KendoPhp\Components\KendoTextBox;
+use KendoPhp\Core\KendoPageAssets;
 
 $textBox = (new KendoTextBox('customerName'))
     ->name('customerName')
@@ -16,6 +17,14 @@ $textBox = (new KendoTextBox('customerName'))
     ->ariaAttr('label', 'Nome do cliente')
     ->clearButton(true)
     ->on('change', 'onCustomerNameChange');
+
+
+$assets = KendoPageAssets::defaults()
+    ->jqueryVersion('4.0.0')
+    ->kendoVersion('2025.4.1321')
+    ->kendoTheme('default-v2')
+    ->addMeta('description', 'Exemplo de wrappers PHP para Kendo UI')
+    ->addHttpEquivMeta('x-ua-compatible', 'IE=edge');
 
 $dropDown = (new KendoDropDownList('customerType'))
     ->name('customerType')
@@ -32,8 +41,7 @@ $dropDown = (new KendoDropDownList('customerType'))
 ?><!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?= $assets->renderHeadTags(); ?>
     <title>Exemplo Kendo Wrapper PHP</title>
 </head>
 <body>

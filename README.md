@@ -17,6 +17,7 @@ Projeto PHP 8.2+ (sem framework) para encapsular componentes do **Kendo UI 2025.
 src/
   Core/
     JsExpression.php
+    KendoPageAssets.php
   Components/
     AbstractKendoComponent.php
     KendoTextBox.php
@@ -24,6 +25,32 @@ src/
 examples/
   basic.php
 ```
+
+## Dependências front-end do Kendo (isoladas em classe)
+
+Foi adicionada a classe `KendoPhp\Core\KendoPageAssets` para centralizar:
+
+- versão do jQuery (default configurável para `4.0.0`),
+- versão do Kendo UI (`2025.4.1321`),
+- tema do Kendo,
+- metatags comuns (viewport, mobile, description, http-equiv etc.).
+
+Exemplo:
+
+```php
+<?php
+
+use KendoPhp\Core\KendoPageAssets;
+
+$assets = KendoPageAssets::defaults()
+    ->jqueryVersion('4.0.0')
+    ->kendoVersion('2025.4.1321')
+    ->kendoTheme('default-v2');
+
+echo $assets->renderHeadTags();
+```
+
+> Observação: uso do Kendo UI depende de licença/assinatura Telerik para produção.
 
 ## Instalação
 
